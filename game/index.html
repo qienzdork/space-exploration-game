@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HELIOS DRIFT — Deep Chart Survey</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="space" width="1280" height="720"></canvas>
+
+  <header id="hud-top">
+    <div class="brand">HELIOS&nbsp;DRIFT <span>DEEP CHART SURVEY</span></div>
+    <div class="meters">
+      <div class="meter"><label>FUEL</label><div class="bar"><div id="fuelFill"></div></div><span id="fuelText">100</span></div>
+      <div class="meter"><label>HULL</label><div class="bar"><div id="hullFill"></div></div><span id="hullText">100</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>CREDITS</label><strong id="credits">0</strong></div>
+      <div class="stat"><label>CARGO</label><strong id="cargo">0 t</strong></div>
+      <div class="stat"><label>SOL</label><strong id="sol">1</strong></div>
+      <div class="stat"><label>CHARTED</label><strong id="charted">0 / 8</strong></div>
+    </div>
+  </header>
+
+  <div id="objective"><span id="objectiveText">Chart 8 sites, then return to HELIOS GATE.</span></div>
+
+  <aside id="logPanel">
+    <h2>DISCOVERY LOG</h2>
+    <ol id="discoveryLog"></ol>
+    <div id="scanReadout">SCANNER IDLE — press SPACE to sweep</div>
+  </aside>
+
+  <div id="minimapWrap">
+    <canvas id="minimap" width="200" height="132"></canvas>
+    <div>STAR CHART — SECTOR K-77</div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="hint">W / ↑ thrust &nbsp;·&nbsp; A D / ← → steer &nbsp;·&nbsp; SPACE scan &nbsp;·&nbsp; E dock &nbsp;·&nbsp; S brake &nbsp;·&nbsp; M sound</div>
+
+  <div id="titleScreen" class="overlay">
+    <div class="panel">
+      <p class="kicker">SURVEY VESSEL SSV LANTERN · SECTOR K-77</p>
+      <h1>HELIOS DRIFT</h1>
+      <p class="story">Eleven uncharted sites drift in the dark between the stars. Your
+      survey ship carries one tank of fuel, one scanner, and a contract:
+      chart eight of them, bring the cargo home to HELIOS GATE, and the
+      guild pays. Fly far, fly careful — every burn costs fuel, and the
+      deep chart rewards the bold.</p>
+      <ul class="controls">
+        <li><b>W / ↑</b> thrust — burns fuel</li>
+        <li><b>A / D</b> steer &nbsp;·&nbsp; <b>S</b> brake</li>
+        <li><b>SPACE</b> scan nearby sites</li>
+        <li><b>E</b> dock at a charted site to harvest</li>
+        <li><b>M</b> sound on / off</li>
+      </ul>
+      <button id="launchBtn">LAUNCH SURVEY</button>
+      <p class="fine">Fuel depots refuel you. Anomalies pay double — or bite. Chart 8 sites, then dock home.</p>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="panel">
+      <p class="kicker" id="endKicker">SURVEY COMPLETE</p>
+      <h1 id="endTitle">CHART DELIVERED</h1>
+      <p class="story" id="endStory"></p>
+      <div id="endStats"></div>
+      <button id="againBtn">FLY AGAIN (R)</button>
+    </div>
+  </div>
+</div>
+
+<script src="src/rng.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/chart.js"></script>
+<script src="src/particles.js"></script>
+<script src="src/ship.js"></script>
+<script src="src/scan.js"></script>
+<script src="src/log.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* HELIOS DRIFT — interface styling. Dark survey-console fiction. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #04060f; }
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #cfe8ff; overflow: hidden;
+  -webkit-user-select: none; user-select: none;
+}
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; background: #04060f; overflow: hidden; }
+#space { position: absolute; inset: 0; display: block; }
+
+/* ---- top HUD ---- */
+#hud-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 56px;
+  display: flex; align-items: center; gap: 28px; padding: 0 16px;
+  background: linear-gradient(180deg, rgba(3, 8, 20, .92), rgba(3, 8, 20, .55) 80%, transparent);
+  pointer-events: none; z-index: 5;
+}
+.brand { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: #8fd8ff; text-shadow: 0 0 14px rgba(80, 180, 255, .6); white-space: nowrap; }
+.brand span { display: block; font-size: 9px; letter-spacing: 4px; color: #5f8fb0; font-weight: 600; }
+.meters { display: flex; gap: 18px; }
+.meter { display: flex; align-items: center; gap: 8px; }
+.meter label { font-size: 10px; letter-spacing: 2px; color: #7fb3d5; font-weight: 700; }
+.bar { width: 130px; height: 10px; background: rgba(120, 180, 230, .18); border: 1px solid rgba(140, 200, 255, .35); border-radius: 5px; overflow: hidden; }
+.bar div { height: 100%; width: 100%; background: linear-gradient(90deg, #2fa8ff, #7fe3ff); transition: width .15s linear; }
+#hullFill { background: linear-gradient(90deg, #ff9a3d, #ffd27f); }
+.meter span { font-size: 12px; font-weight: 700; color: #dff2ff; min-width: 26px; }
+.stats { margin-left: auto; display: flex; gap: 22px; }
+.stat { text-align: right; }
+.stat label { display: block; font-size: 9px; letter-spacing: 2px; color: #5f8fb0; font-weight: 700; }
+.stat strong { font-size: 19px; color: #ffe9a8; font-variant-numeric: tabular-nums; }
+#charted { color: #8fd8ff; }
+
+/* ---- objective ribbon ---- */
+#objective {
+  position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+  background: rgba(4, 12, 26, .78); border: 1px solid rgba(140, 200, 255, .35);
+  border-radius: 16px; padding: 6px 16px; font-size: 13px; letter-spacing: .5px;
+  color: #bfe6ff; z-index: 5; pointer-events: none; white-space: nowrap;
+  box-shadow: 0 0 18px rgba(60, 140, 255, .25);
+}
+#objective b { color: #ffe9a8; }
+
+/* ---- discovery log ---- */
+#logPanel {
+  position: absolute; top: 104px; right: 12px; width: 268px; z-index: 5;
+  background: rgba(4, 12, 26, .82); border: 1px solid rgba(140, 200, 255, .3);
+  border-radius: 8px; padding: 10px 12px; pointer-events: none;
+}
+#logPanel h2 { font-size: 11px; letter-spacing: 3px; color: #8fd8ff; margin-bottom: 8px; }
+#discoveryLog { list-style: none; max-height: 300px; overflow: hidden; }
+#discoveryLog li { font-size: 12px; line-height: 1.45; padding: 6px 0 6px 10px; border-left: 2px solid #2fa8ff; margin-bottom: 6px; color: #d6ecff; }
+#discoveryLog li b { color: #ffe9a8; }
+#discoveryLog li .kind { display: block; font-size: 9px; letter-spacing: 2px; color: #6fa8cc; }
+#discoveryLog li.empty { border-left-color: #33475e; color: #6b86a0; font-style: italic; }
+#scanReadout { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(140, 200, 255, .2); font-size: 11px; color: #7fe3ff; letter-spacing: .5px; min-height: 28px; }
+
+/* ---- minimap ---- */
+#minimapWrap { position: absolute; left: 12px; bottom: 34px; z-index: 5; pointer-events: none; }
+#minimap { border: 1px solid rgba(140, 200, 255, .35); border-radius: 6px; background: rgba(3, 8, 20, .8); display: block; }
+#minimapWrap div { font-size: 9px; letter-spacing: 2px; color: #5f8fb0; margin-top: 4px; text-align: center; }
+
+/* ---- toast + hint ---- */
+#toast {
+  position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%);
+  font-size: 17px; font-weight: 700; letter-spacing: 1px; color: #ffe9a8;
+  text-shadow: 0 0 16px rgba(255, 210, 120, .8); opacity: 0; transition: opacity .3s;
+  z-index: 6; pointer-events: none; text-align: center; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#hint {
+  position: absolute; left: 0; right: 0; bottom: 8px; text-align: center;
+  font-size: 11px; letter-spacing: 1px; color: #5f8fb0; z-index: 5; pointer-events: none;
+}
+
+/* ---- overlays ---- */
+.overlay {
+  position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(4, 10, 24, .55), rgba(2, 4, 12, .88));
+}
+.overlay.hidden { display: none; }
+.panel {
+  width: 620px; max-width: 88%; padding: 34px 40px; text-align: center;
+  background: rgba(5, 14, 30, .92); border: 1px solid rgba(140, 200, 255, .45);
+  border-radius: 14px; box-shadow: 0 0 60px rgba(50, 130, 255, .35);
+}
+.kicker { font-size: 11px; letter-spacing: 4px; color: #7fe3ff; margin-bottom: 10px; }
+.panel h1 { font-size: 46px; letter-spacing: 8px; color: #eaf6ff; text-shadow: 0 0 26px rgba(80, 180, 255, .8); margin-bottom: 14px; }
+.story { font-size: 14.5px; line-height: 1.65; color: #b9d9f2; margin-bottom: 18px; }
+.controls { list-style: none; text-align: left; display: inline-block; font-size: 13.5px; line-height: 1.9; color: #cfe8ff; margin-bottom: 20px; }
+.controls b { color: #ffe9a8; }
+button {
+  display: block; margin: 0 auto;
+  font: inherit; font-size: 16px; font-weight: 800; letter-spacing: 3px;
+  color: #04101f; background: linear-gradient(180deg, #8fd8ff, #2fa8ff);
+  border: none; border-radius: 8px; padding: 13px 34px; cursor: pointer;
+  box-shadow: 0 0 24px rgba(80, 180, 255, .55);
+}
+button:hover { filter: brightness(1.12); }
+.fine { margin-top: 14px; font-size: 11.5px; color: #6b86a0; }
+#endStats { font-size: 14px; line-height: 2; color: #d6ecff; margin-bottom: 18px; }
+#endStats b { color: #ffe9a8; }
